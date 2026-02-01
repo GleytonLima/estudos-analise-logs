@@ -1,0 +1,75 @@
+{
+  "profiles": {
+    "api": {
+      "description": "API REST e Lambda handler",
+      "log_source": "cloudwatch",
+      "log_groups": [
+        "/app/api",
+        "/aws/lambda/api-handler"
+      ],
+      "source_options": null,
+      "aws_region": "us-east-1",
+      "aws_profile": null,
+      "llm": "openai",
+      "llm_model": null,
+      "json_logs": true,
+      "limit_per_group": 500,
+      "highlight_errors": true,
+      "error_patterns": ["ERROR", "Exception", "500", "failed"]
+    },
+    "worker": {
+      "description": "Workers e processadores assíncronos",
+      "log_source": "cloudwatch",
+      "log_groups": [
+        "/app/worker",
+        "/aws/lambda/processor"
+      ],
+      "source_options": null,
+      "aws_region": null,
+      "aws_profile": null,
+      "llm": null,
+      "llm_model": null,
+      "json_logs": true,
+      "limit_per_group": 500,
+      "highlight_errors": true,
+      "error_patterns": null
+    },
+    "full": {
+      "description": "Todos os serviços envolvidos em uma requisição",
+      "log_source": "cloudwatch",
+      "log_groups": [
+        "/app/api",
+        "/app/worker",
+        "/aws/lambda/api-handler",
+        "/aws/lambda/processor"
+      ],
+      "source_options": null,
+      "aws_region": null,
+      "aws_profile": null,
+      "llm": null,
+      "llm_model": null,
+      "json_logs": true,
+      "limit_per_group": 1000,
+      "highlight_errors": true,
+      "error_patterns": null
+    },
+    "datadog-api": {
+      "description": "Logs no Datadog (filtro por correlation_id)",
+      "log_source": "datadog",
+      "log_groups": [],
+      "source_options": {
+        "attribute_name": "correlation_id",
+        "limit": 500,
+        "indexes": null
+      },
+      "aws_region": null,
+      "aws_profile": null,
+      "llm": "openai",
+      "llm_model": null,
+      "json_logs": null,
+      "limit_per_group": 500,
+      "highlight_errors": true,
+      "error_patterns": null
+    }
+  }
+}

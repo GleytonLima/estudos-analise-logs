@@ -1,0 +1,6 @@
+# AWS
+boto3>=1.34.0
+
+# LLM (instale apenas o provedor que for usar)
+openai>=1.0.0
+anthropic>=0.18.0

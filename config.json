@@ -1,0 +1,27 @@
+{
+  "profiles": {
+    "api": {
+      "log_groups": [
+        "/app/api",
+        "/aws/lambda/api-handler"
+      ],
+      "description": "API REST e Lambda handler"
+    },
+    "worker": {
+      "log_groups": [
+        "/app/worker",
+        "/aws/lambda/processor"
+      ],
+      "description": "Workers e processadores assíncronos"
+    },
+    "full": {
+      "log_groups": [
+        "/app/api",
+        "/app/worker",
+        "/aws/lambda/api-handler",
+        "/aws/lambda/processor"
+      ],
+      "description": "Todos os serviços envolvidos em uma requisição"
+    }
+  }
+}
